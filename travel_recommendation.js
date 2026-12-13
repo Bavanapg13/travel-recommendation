@@ -26,3 +26,11 @@ async function searchRecommendations() {
     // Display the recommendations as cards.
     // Each card should include an image, name and description.
 }
+document.getElementById("searchBtn")
+    .addEventListener("click", searchRecommendations);
+
+document.getElementById("clearBtn")
+    .addEventListener("click", function () {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("results").innerHTML = "";
+    });
