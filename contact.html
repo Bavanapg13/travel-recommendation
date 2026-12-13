@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | TravelVista</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+
+        .contact-container h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .contact-container p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background: #00897b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .contact-form button:hover {
+            background: #00695c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a class="logo" href="index.html">TravelVista</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="contact-container">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Have questions, suggestions or need help planning
+            your next adventure? We would love to hear from you!
+        </p>
+
+        <div class="contact-details">
+            <h2>Get in Touch</h2>
+
+            <p>
+                Email:
+                <a href="mailto:contact@example.com"
+                   style="color: white;">
+                    contact@example.com
+                </a>
+                <br>
+                Location: Chennai, India
+                <br>
+                Working Hours: Monday – Friday, 9 AM – 6 PM
+            </p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+
+            <label for="name">Full Name</label>
+            <input type="text"
+                   id="name"
+                   placeholder="Enter your name"
+                   required>
+
+            <label for="email">Email Address</label>
+            <input type="email"
+                   id="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="subject">Subject</label>
+            <input type="text"
+                   id="subject"
+                   placeholder="Enter your subject"
+                   required>
+
+            <label for="message">Message</label>
+            <textarea id="message"
+                      placeholder="Write your message here"
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </section>
+
+    <script>
+        document.getElementById("contactForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const subject = document.getElementById("subject").value;
+                const message = document.getElementById("message").value;
+
+                const body =
+                    "Name: " + name + "\n" +
+                    "Email: " + email + "\n\n" +
+                    "Message:\n" + message;
+
+                window.location.href =
+                    "mailto:contact@example.com?subject=" +
+                    encodeURIComponent(subject) +
+                    "&body=" + encodeURIComponent(body);
+            });
+    </script>
+
+</body>
+</html>
