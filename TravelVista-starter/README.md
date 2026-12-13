@@ -1,0 +1,2 @@
+# TravelVista starter
+This is an incomplete learning scaffold. Add about.html and contact.html, implement search and clear handlers, and supply six appropriately licensed destination photos at the paths in the JSON. Test all categories before submission. Upload files to the root of a public repository and enable GitHub Pages from main / root. Do not submit until you have completed and verified your own implementation.
