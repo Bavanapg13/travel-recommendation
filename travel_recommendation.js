@@ -1,7 +1,28 @@
-async function loadRecommendations(){
-  const response = await fetch('./travel_recommendation_api.json');
-  if (!response.ok) throw new Error('Unable to load data');
-  return await response.json();
+async function searchRecommendations() {
+    const keyword = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const results = document.getElementById("results");
+
+    results.innerHTML = "";
+
+    const data = await loadRecommendations();
+
+    if (!data) {
+        results.textContent = "Unable to load recommendations.";
+        return;
+    }
+
+    let recommendations = [];
+
+    if (keyword === "beach" || keyword === "beaches") {
+        recommendations = data.beaches;
+    } else if (keyword === "temple" || keyword === "temples") {
+        recommendations = data.temples;
+    } else if (keyword === "country" || keyword === "countries") {
+        recommendations = data.countries;
+    }
+
+    // Display the recommendations as cards.
+    // Each card should include an image, name and description.
 }
-// TODO: Add search and clear event listeners. Normalize the input,
-// select the appropriate category, and render each destination with an image.
